@@ -1,0 +1,55 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Leave Status | Attendify{% endblock %}
+{% block header_title %}My Leave Applications{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/manage_users.css' %}">
+    <link rel="stylesheet" href="{% static 'css/leave.css' %}">
+{% endblock %}
+
+{% block content %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="admin-card">
+        <h3 class="section-heading">Leave History</h3>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Applied On</th>
+                    <th>Date of Leave</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for leave in my_leaves %}
+                <tr>
+                    <td>{{ leave.applied_on|date:"d M Y" }}</td>
+                    <td><strong>{{ leave.start_date|date:"d M" }}</strong> to <strong>{{ leave.end_date|date:"d M Y" }}</strong></td>
+                    <td class="leave-reason-text">{{ leave.reason }}</td>
+                    <td>
+                        {% if leave.status == 'Approved' %}
+                            <span class="badge badge-approved"><i class="fa-solid fa-check"></i> Approved</span>
+                        {% elif leave.status == 'Rejected' %}
+                            <span class="badge badge-rejected"><i class="fa-solid fa-xmark"></i> Rejected</span>
+                        {% else %}
+                            <span class="badge badge-pending"><i class="fa-solid fa-clock"></i> Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="text-align: center; color: #64748B; padding: 2rem;">You haven't applied for any leaves yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

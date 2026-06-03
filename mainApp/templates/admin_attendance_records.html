@@ -1,0 +1,94 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Attendance Records | Attendify{% endblock %}
+{% block header_title %}Student Attendance Records{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/manage_users.css' %}">
+    <link rel="stylesheet" href="{% static 'css/attendance.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="admin-card filter-card">
+        <h3 class="section-heading">Filter Records</h3>
+
+        <form method="GET" action="/attendance-records/" class="filter-form-grid" style="grid-template-columns: 1fr 1fr 1.5fr auto auto auto;">
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="custom-label">From Date</label>
+                <input type="date" name="start_date" class="form-control" value="{{ start_date|default_if_none:'' }}">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="custom-label">To Date</label>
+                <input type="date" name="end_date" class="form-control" value="{{ end_date|default_if_none:'' }}">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="custom-label">Select Class</label>
+                <select name="class" class="form-control">
+                    <option value="">-- All Classes --</option>
+                    {% for c in classes %}
+                        <option value="{{ c }}" {% if selected_class == c %}selected{% endif %}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-actions-mobile">
+                <button type="submit" class="btn-primary" style="height: 48px; width: 100%;"><i class="fa-solid fa-filter"></i> Apply</button>
+            </div>
+
+            <div class="form-actions-mobile">
+                <a href="/attendance-records/" class="btn-clear" style="height: 48px; width: 100%;"><i class="fa-solid fa-rotate-right"></i> Clear</a>
+            </div>
+
+            <div class="form-actions-mobile">
+                <button type="submit" name="export" value="csv" class="btn-primary" style="height: 48px; width: 100%; background: #10B981; border-color: #10B981;"><i class="fa-solid fa-file-excel"></i> Excel</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="admin-card">
+        <h3 class="section-heading">
+            Attendance Results
+            {% if selected_class %}- {{ selected_class }}{% endif %}
+            {% if selected_date %}({{ selected_date }}){% endif %}
+        </h3>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Roll No.</th>
+                    <th>Student Name</th>
+                    <th>Class (Sec)</th>
+                    <th>Marked By</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td><strong>{{ record.date|date:"d M Y" }}</strong></td>
+                    <td>{{ record.student.roll_number }}</td>
+                    <td>{{ record.student.user.first_name }} {{ record.student.user.last_name }}</td>
+                    <td>{{ record.student.student_class }} ({{ record.student.section }})</td>
+                    <td class="text-muted-small">{{ record.marked_by.first_name }}</td>
+                    <td>
+                        {% if record.status == 'Present' %}
+                            <span class="badge-present"><i class="fa-solid fa-check"></i> Present</span>
+                        {% else %}
+                            <span class="badge-absent"><i class="fa-solid fa-xmark"></i> Absent</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty-state-padded">No attendance records found for the selected filters.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

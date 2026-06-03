@@ -1,0 +1,304 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | Attendify{% endblock %}
+
+{% block header_title %}
+    {{ welcome_message|default:"Dashboard Overview" }}
+{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="welcome-banner">
+    <div class="welcome-content">
+        <h2>{{ welcome_message|default:"Welcome to Attendify" }}</h2>
+        <p>
+            You are logged in as:
+            <strong style="text-transform: uppercase">{{ request.user.role|default:"User" }}</strong>
+        </p>
+
+        {% if profile_data.Department %}
+            <p>Department: <strong>{{ profile_data.Department }}</strong></p>
+        {% endif %}
+    </div>
+    <div class="welcome-icon">
+        <i class="fa-solid fa-graduation-cap"></i>
+    </div>
+</div>
+
+{% if request.user.role == 'admin' or request.user.is_superuser %}
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon icon-blue"><i class="fa-solid fa-users"></i></div>
+            <div class="stat-details">
+                <h4>Total Students</h4>
+                <h2>{{ total_students|default:"0" }}</h2>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon icon-gray">
+                <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <div class="stat-details">
+                <h4>Total Staff</h4>
+                <h2>{{ total_staff|default:"0" }}</h2>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon icon-green">
+                <i class="fa-solid fa-check-circle"></i>
+            </div>
+            <div class="stat-details">
+                <h4>Present Today</h4>
+                <h2>{{ present_today|default:"0" }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3 class="chart-title">Attendance Trend</h3>
+                <p class="chart-description">
+                    Shows the number of students present over the last 6 days. Use this to
+                    identify patterns or sudden drops in attendance across the college.
+                </p>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="adminLineChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3 class="chart-title">Today's Overview</h3>
+                <p class="chart-description">
+                    Real-time ratio of students currently marked Present vs Absent today.
+                </p>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="adminPieChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+{% elif request.user.role == 'staff' %}
+    <div class="charts-grid single-chart">
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3 class="chart-title">Class Attendance Performance</h3>
+                <p class="chart-description">
+                    Compares the average attendance percentage of all classes assigned to
+                    you. Helps in tracking which class needs more attention.
+                </p>
+            </div>
+            <div class="chart-wrapper" style="height: 300px">
+                <canvas id="staffBarChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+{% elif request.user.role == 'student' %}
+    <div class="charts-grid" style="grid-template-columns: 1fr 1.5fr">
+        <div class="chart-card">
+            <div class="chart-header">
+                <h3 class="chart-title">My Attendance Ratio</h3>
+                <p class="chart-description">
+                    Your overall attended days versus missed days for the current semester.
+                </p>
+            </div>
+            <div class="chart-wrapper" style="height: 220px">
+                <canvas id="studentDoughnutChart"></canvas>
+            </div>
+        </div>
+
+        <div class="activity-panel" style="margin: 0">
+            <h3 class="chart-title">My Recent Attendance</h3>
+            <p class="chart-description" style="margin-bottom: 1rem">
+                Record of your attendance marked by staff in the last few days.
+            </p>
+            <table class="data-table" style="width: 100%; text-align: left; border-collapse: collapse">
+                <thead>
+                    <tr style="background: #f8fafc; color: #475569">
+                        <th style="padding: 1rem; border-bottom: 1px solid #e2e8f0">Date</th>
+                        <th style="padding: 1rem; border-bottom: 1px solid #e2e8f0">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in recent_attendance %}
+                        <tr>
+                            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0; font-weight: 500;">
+                                {{ record.date|date:"d M Y" }}
+                            </td>
+                            <td style="padding: 1rem; border-bottom: 1px solid #e2e8f0">
+                                {% if record.status == 'Present' %}
+                                    <span style="background: #dcfce7; color: #166534; padding: 5px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">
+                                        <i class="fa-solid fa-check"></i> Present
+                                    </span>
+                                {% else %}
+                                    <span style="background: #fee2e2; color: #991b1b; padding: 5px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">
+                                        <i class="fa-solid fa-xmark"></i> Absent
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="2" style="padding: 2rem; text-align: center; color: #64748b">
+                                No attendance records found yet.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endif %}
+
+{{ trend_labels|json_script:"trendLabels" }}
+{{ trend_data|json_script:"trendData" }}
+{{ admin_pie_data|json_script:"adminPie" }}
+{{ class_labels|json_script:"classLabels" }}
+{{ class_data|json_script:"classData" }}
+{{ attendance_percent|json_script:"attPercent" }}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        // Theme Colors
+        const themeBlue = "#2563EB";
+        const themeGreen = "#10B981";
+        const themeRed = "#EF4444";
+        const themeGray = "#E2E8F0";
+
+        try {
+            // Backend se safely data nikalna
+            const tLabels = JSON.parse(document.getElementById("trendLabels").textContent);
+            const tData = JSON.parse(document.getElementById("trendData").textContent);
+            const aPie = JSON.parse(document.getElementById("adminPie").textContent);
+            const cLabels = JSON.parse(document.getElementById("classLabels").textContent);
+            const cData = JSON.parse(document.getElementById("classData").textContent);
+            const studentPercent = JSON.parse(document.getElementById("attPercent").textContent);
+
+            // 1. ADMIN LINE CHART
+            let elAdminLine = document.getElementById("adminLineChart");
+            if (elAdminLine && tLabels.length > 0) {
+                new Chart(elAdminLine, {
+                    type: "line",
+                    data: {
+                        labels: tLabels,
+                        datasets: [
+                            {
+                                label: "Students Present",
+                                data: tData,
+                                borderColor: themeBlue,
+                                backgroundColor: "rgba(37, 99, 235, 0.1)",
+                                borderWidth: 3,
+                                fill: true,
+                                tension: 0.4,
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: {
+                                beginAtZero: true, // Hamesha 0 se shuru hoga
+                                ticks: {
+                                    precision: 0, // Ye decimals (0.5, 1.2) ko aane se rokega
+                                },
+                            },
+                        },
+                    },
+                });
+            }
+
+            // 2. ADMIN PIE CHART
+            let elAdminPie = document.getElementById("adminPieChart");
+            if (elAdminPie) {
+                new Chart(elAdminPie, {
+                    type: "doughnut",
+                    data: {
+                        labels: ["Present", "Absent"],
+                        datasets: [
+                            {
+                                data: aPie,
+                                backgroundColor: [themeGreen, themeRed],
+                                borderWidth: 0,
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: "70%",
+                    },
+                });
+            }
+
+            // 3. STAFF BAR CHART
+            let elStaffBar = document.getElementById("staffBarChart");
+            if (elStaffBar && cLabels.length > 0) {
+                new Chart(elStaffBar, {
+                    type: "bar",
+                    data: {
+                        labels: cLabels,
+                        datasets: [
+                            {
+                                label: "Average Attendance %",
+                                data: cData,
+                                backgroundColor: themeBlue,
+                                borderRadius: 6,
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        // YAHAN DECIMAL FIX ADD KIYA GAYA HAI 👇
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    precision: 0,
+                                },
+                            },
+                        },
+                    },
+                });
+            }
+
+            // 4. STUDENT DOUGHNUT CHART
+            let elStudentDoughnut = document.getElementById("studentDoughnutChart");
+            if (elStudentDoughnut) {
+                new Chart(elStudentDoughnut, {
+                    type: "doughnut",
+                    data: {
+                        labels: ["Attended", "Missed"],
+                        datasets: [
+                            {
+                                data: [studentPercent, 100 - studentPercent],
+                                backgroundColor: [themeGreen, themeGray],
+                                borderWidth: 0,
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: "75%",
+                        plugins: { legend: { position: "bottom" } },
+                    },
+                });
+            }
+        } catch (error) {
+            console.error("Dashboard Charts Error: ", error);
+        }
+    });
+</script>
+{% endblock %}

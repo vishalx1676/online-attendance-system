@@ -1,0 +1,113 @@
+/* ── static/css/profile.css ── */
+
+/* Grid Layout for Profile Page */
+.profile-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr; 
+    gap: 2rem;
+    align-items: start;
+}
+
+/* Left Card: Avatar & Details */
+.profile-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    color: white;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+.profile-name {
+    color: #0F172A;
+    font-size: 1.25rem;
+    margin-bottom: 0.2rem;
+}
+
+.profile-role-badge {
+    background: #EFF6FF;
+    color: #2563EB;
+    padding: 0.2rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+/* List details */
+.info-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.info-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid #E2E8F0;
+    color: #475569;
+    font-size: 0.95rem;
+}
+
+.info-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-list li span {
+    font-weight: 600;
+    color: #0F172A;
+}
+
+.section-heading i{
+    margin-right: 8px;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 1220px) {
+    .profile-container {
+        grid-template-columns: 1fr; /* Mobile par stack ho jayega */
+    }
+}
+
+/* =========================================
+   PASSWORD FIELDS RESPONSIVE FIX ONLY
+   ========================================= */
+
+/* Override inline grid for password section */
+.password-form .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .password-form .form-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Mobile extra spacing fix */
+@media (max-width: 480px) {
+    .password-form .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .password-form input {
+        font-size: 0.9rem;
+    }
+}

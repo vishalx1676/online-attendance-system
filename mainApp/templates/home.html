@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Landing Page{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Manage Attendance <br> Smarter & Faster</h1>
+        <p>Track attendance, manage leaves, and streamline your institution with our powerful system.</p>
+
+        <div class="hero-buttons">
+            <a href="/login/" class="btn login-btn">Login</a>
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <img src="{% static 'images/admin.png' %}" alt="data dashboard">
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+    <h2>Key Features of Our System</h2>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>Easy Attendance</h3>
+            <p>Mark and manage attendance with just a few clicks.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Leave Management</h3>
+            <p>Apply and approve leaves easily with tracking.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Real-time Reports</h3>
+            <p>Get instant analytics and attendance reports.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Secure System</h3>
+            <p>Your data is safe with authentication and roles.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+    <div class="about-content">
+        <h2>Why Choose Our System?</h2>
+        <p>
+            Our Attendance and Leave Management System is designed for schools, colleges, and organizations
+            to automate daily operations and reduce manual work. Save time, reduce errors, and improve efficiency.
+        </p>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>Start Managing Attendance Today</h2>
+    <a href="/login/" class="btn signup-btn create">Start Now</a>
+</section>
+
+{% endblock %}

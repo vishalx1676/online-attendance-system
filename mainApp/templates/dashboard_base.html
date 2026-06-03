@@ -1,0 +1,152 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Dashboard | Attendify{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/dashboard_base.css' %}" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body class="dashboard-body">
+    <div class="dashboard-wrapper">
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo-icon"><i class="fa-solid fa-clock"></i></div>
+          <h2>Attendify</h2>
+        </div>
+
+        <ul class="sidebar-nav">
+          <li class="nav-label">Main Menu</li>
+
+          <li>
+            <a href="/dashboard/" class="{% if request.path == '/dashboard/' %}active{% endif %}">
+              <i class="fa-solid fa-table-columns"></i> <span>Dashboard</span>
+            </a>
+          </li>
+
+          {% if request.user.role == 'admin' or request.user.is_superuser %}
+            <li>
+              <a href="/manage-staff/" class="{% if request.path == '/manage-staff/' %}active{% endif %}">
+                <i class="fa-solid fa-chalkboard-user"></i> <span>Manage Staff</span>
+              </a>
+            </li>
+            <li>
+              <a href="/manage-students/" class="{% if request.path == '/manage-students/' %}active{% endif %}">
+                <i class="fa-solid fa-user-graduate"></i> <span>Manage Students</span>
+              </a>
+            </li>
+            <li>
+              <a href="/attendance-records/" class="{% if request.path == '/attendance-records/' %}active{% endif %}">
+                <i class="fa-solid fa-calendar-check"></i> <span>Attendance Records</span>
+              </a>
+            </li>
+            <li>
+              <a href="/leave-requests/" class="{% if request.path == '/leave-requests/' %}active{% endif %}">
+                <i class="fa-solid fa-envelope-open-text"></i> <span>Leave Requests</span>
+              </a>
+            </li>
+            <li>
+              <a href="/reports/" class="{% if request.path == '/reports/' %}active{% endif %}">
+                <i class="fa-solid fa-chart-pie"></i> <span>Reports</span>
+              </a>
+            </li>
+
+          {% elif request.user.role == 'staff' %}
+            <li>
+              <a href="/mark-attendance/" class="{% if request.path == '/mark-attendance/' %}active{% endif %}">
+                <i class="fa-solid fa-clipboard-user"></i> <span>Mark Attendance</span>
+              </a>
+            </li>
+            <li>
+              <a href="/my-attendance/" class="{% if request.path == '/my-attendance/' %}active{% endif %}">
+                <i class="fa-solid fa-user-check"></i> <span>My Attendance</span>
+              </a>
+            </li>
+            <li>
+              <a href="/apply-leave/" class="{% if request.path == '/apply-leave/' %}active{% endif %}">
+                <i class="fa-solid fa-pen-to-square"></i> <span>Apply Leave</span>
+              </a>
+            </li>
+            <li>
+              <a href="/leave-status/" class="{% if request.path == '/leave-status/' %}active{% endif %}">
+                <i class="fa-solid fa-clock-rotate-left"></i> <span>Leave Status</span>
+              </a>
+            </li>
+
+          {% elif request.user.role == 'student' %}
+          {% endif %}
+
+        </ul>
+
+        <div class="sidebar-footer">
+          <ul class="sidebar-nav">
+            <li>
+              <a href="/profile/" class="{% if request.path == '/profile/' %}active{% endif %}">
+                <i class="fa-solid fa-user-circle"></i> <span>Profile</span>
+              </a>
+            </li>
+            <li>
+              <a href="/logout/" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="dashboard-header">
+          <div class="header-left" style="display: flex; align-items: center">
+            <button class="hamburger" id="dashboard-hamburger">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+            <div class="header-title">
+              <h3>{% block header_title %}Overview{% endblock %}</h3>
+            </div>
+          </div>
+
+          <div class="user-info">
+            <span class="user-name">Welcome, {{ request.user.username|title }}</span>
+
+            <div class="avatar">{{ request.user.username|first|upper }}</div>
+          </div>
+        </header>
+
+        <div class="content-area">{% block content %} {% endblock %}</div>
+      </main>
+    </div>
+
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <script>
+      const btn = document.getElementById("dashboard-hamburger");
+      const sidebar = document.querySelector(".sidebar");
+      const overlay = document.getElementById("sidebar-overlay");
+
+      function toggleMenu() {
+        btn.classList.toggle("open");
+        sidebar.classList.toggle("open");
+        overlay.classList.toggle("open");
+      }
+
+      btn.addEventListener("click", toggleMenu);
+      // Clicking outside the sidebar on mobile will close it
+      overlay.addEventListener("click", toggleMenu);
+    </script>
+  </body>
+</html>

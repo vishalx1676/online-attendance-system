@@ -1,0 +1,87 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Reports & Analytics | Attendify{% endblock %}
+{% block header_title %}System Reports{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/manage_users.css' %}">
+    <link rel="stylesheet" href="{% static 'css/attendance.css' %}">
+    <link rel="stylesheet" href="{% static 'css/reports.css' %}"> {% endblock %}
+
+{% block content %}
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon icon-blue">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <div class="stat-details">
+                <h4>Total Students</h4>
+                <h2>{{ total_students }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon icon-purple">
+                <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <div class="stat-details">
+                <h4>Total Staff</h4>
+                <h2>{{ total_staff }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon icon-green">
+                <i class="fa-solid fa-clipboard-user"></i>
+            </div>
+            <div class="stat-details">
+                <h4>Present Today</h4>
+                <h2>{{ present_today }}</h2>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon icon-orange">
+                <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+            <div class="stat-details">
+                <h4>Pending Leaves</h4>
+                <h2>{{ pending_leaves }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="report-action-card">
+        <h3 class="section-heading"><i class="fa-solid fa-file-export" style="color: #2563EB; margin-right: 8px;"></i> Export Attendance Report</h3>
+        <p style="color: #64748B; font-size: 0.95rem; margin-bottom: 1.5rem;">Select a class and date range to view or download the attendance sheet.</p>
+
+        <form action="{% url 'admin_attendance_records' %}" method="GET" class="filter-form-grid" style="grid-template-columns: 1fr 1fr 1.5fr auto;">
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="custom-label">From Date</label>
+                <input type="date" name="start_date" class="form-control" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="custom-label">To Date</label>
+                <input type="date" name="end_date" class="form-control">
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="custom-label">Select Class / Dept</label>
+                <select name="class" class="form-control">
+                    <option value="">-- All Classes --</option>
+                    {% for c in classes %}
+                        <option value="{{ c }}">{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-actions-mobile">
+                <button type="submit" class="btn-primary" style="height: 48px; width: 100%; margin: 0;"><i class="fa-solid fa-magnifying-glass"></i> View Details</button>
+            </div>
+        </form>
+    </div>
+
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Manage Leaves | Attendify{% endblock %}
+{% block header_title %}Staff Leave Requests{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/manage_users.css' %}">
+    <link rel="stylesheet" href="{% static 'css/leave.css' %}">
+{% endblock %}
+
+{% block content %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="admin-card">
+        <h3 class="section-heading">Pending & Recent Leave Requests</h3>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Staff Name</th>
+                    <th>Duration</th>
+                    <th>Reason</th>
+                    <th>Applied On</th>
+                    <th>Action / Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for leave in all_leaves %}
+                <tr>
+                    <td data-label="Staff Name">
+                        <strong>{{ leave.staff.user.first_name }} {{ leave.staff.user.last_name }}</strong>
+                        <span class="staff-dept-text">{{ leave.staff.department }} Dept.</span>
+                    </td>
+
+                    <td data-label="Duration" class="date-range-text">
+                        <strong>{{ leave.start_date|date:"d M" }}</strong> <br>to<br> <strong>{{ leave.end_date|date:"d M Y" }}</strong>
+                    </td>
+
+                    <td data-label="Reason" class="leave-reason-text">
+                        {{ leave.reason }}
+                    </td>
+
+                    <td data-label="Applied On">{{ leave.applied_on|date:"d M Y" }}</td>
+
+                    <td data-label="Action / Status">
+                        {% if leave.status == 'Pending' %}
+                            <div class="action-forms">
+                                <form method="POST" class="form-inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="leave_id" value="{{ leave.id }}">
+                                    <input type="hidden" name="action" value="Approve">
+                                    <button type="submit" class="btn-action btn-approve"><i class="fa-solid fa-check"></i> Approve</button>
+                                </form>
+                                <form method="POST" class="form-inline">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="leave_id" value="{{ leave.id }}">
+                                    <input type="hidden" name="action" value="Reject">
+                                    <button type="submit" class="btn-action btn-reject"><i class="fa-solid fa-xmark"></i> Reject</button>
+                                </form>
+                            </div>
+
+                        {% else %}
+                            {% if leave.status == 'Approved' %}
+                                <span class="badge badge-approved"><i class="fa-solid fa-check"></i> Approved</span>
+                            {% elif leave.status == 'Rejected' %}
+                                <span class="badge badge-rejected"><i class="fa-solid fa-xmark"></i> Rejected</span>
+                            {% endif %}
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty-state-text" style="text-align: center; color: #64748B; padding: 2rem;">No leave requests found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

@@ -1,0 +1,124 @@
+/* RESET */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #F8FAFC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* =======================================
+   BACK TO HOME BUTTON
+   ======================================= */
+.back-to-home {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #64748B;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    transition: all 0.2s ease;
+}
+
+
+.back-to-home:hover {
+    color: #2563EB;
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+    transform: translateX(-3px);
+}
+
+/* WRAPPER */
+.login-wrapper {
+  width: 100%;
+  padding: 2rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* CARD */
+.login-card {
+  max-width: 400px;
+  margin: auto;
+  background: #FFFFFF;
+  padding: 2rem;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 12px rgba(0,0,0,.05);
+}
+
+.login-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: .4rem;
+  color: #0F172A;
+}
+
+.subtitle {
+  color: #64748B;
+  font-size: .9rem;
+  margin-bottom: 1.5rem;
+}
+
+/* FORM */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: .8rem;
+  margin-bottom: .3rem;
+  color: #475569;
+}
+
+.login-card input {
+  width: 100%;
+  padding: .6rem;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+  font-family: 'Poppins', sans-serif;
+  font-size: .9rem;
+}
+
+.login-card input:focus {
+  outline: none;
+  border-color: #2563EB;
+}
+
+
+
+  .btn {
+  margin-top: .5rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: .875rem;
+  font-weight: 600;
+  padding: .6rem 1rem;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: .2s;
+  width: 100%;
+}
+
+/* Login Button Style */
+.login-btn {
+  background: #2563EB;
+  color: #fff;
+}
+
+.login-btn:hover {
+  background: #1D4ED8;
+}

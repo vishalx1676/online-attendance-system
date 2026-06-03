@@ -1,0 +1,192 @@
+/* ── static/css/leave.css ── */
+
+.leave-reason-text {
+    max-width: 280px;
+    word-wrap: break-word;
+    color: #475569;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+
+.data-table th:nth-child(3),
+.data-table td:nth-child(3) {
+    width: 900px;
+}
+
+.data-table th:last-child,
+.data-table td:last-child {
+    text-align: right;
+    width: 230px;
+}
+
+textarea.form-input {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    resize: vertical;
+    min-height: 120px;
+    transition: 0.2s;
+}
+
+textarea.form-input:focus {
+    outline: none;
+    border-color: #2563EB;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Status Badges */
+.badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.badge-pending {
+    background: #FEF3C7;
+    color: #D97706;
+    border: 1px solid #FDE68A;
+}
+
+.badge-approved {
+    background: #DCFCE7;
+    color: #166534;
+    border: 1px solid #BBF7D0;
+}
+
+.badge-rejected {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FECACA;
+}
+
+/* =======================================
+   Action Buttons (Admin Leave Approval)
+   ======================================= */
+.action-forms {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.form-inline {
+    display: inline;
+}
+
+/* =======================================
+   ACTION BUTTONS (Approve & Reject - Soft Theme)
+   ======================================= */
+.btn-action {
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.2s ease-in-out;
+}
+
+
+.btn-approve {
+    background-color: #DCFCE7;
+    color: #166534;
+    border: 1px solid #22C55E;
+}
+
+.btn-approve:hover {
+    background-color: #BBF7D0;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(34, 197, 94, 0.15);
+}
+
+.btn-approve:active {
+    transform: translateY(1px);
+}
+
+.btn-reject {
+    background-color: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #EF4444;
+}
+
+.btn-reject:hover {
+    background-color: #FECACA;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.15);
+}
+
+.btn-reject:active {
+    transform: translateY(1px);
+}
+
+.staff-dept-text {
+    font-size: 0.8rem;
+    color: #64748B;
+    display: block;
+    margin-top: 0.2rem;
+}
+
+
+/* =======================================
+   RESPONSIVE DESIGN (For Mobile/Small Screens)
+   ======================================= */
+
+@media screen and (max-width: 768px) {
+    .data-table thead { display: none; }
+
+    .data-table, .data-table tbody, .data-table tr, .data-table td {
+        display: block;
+        width: 100%;
+    }
+
+    /* Har row ko ek Card bana diya */
+    .data-table tr {
+        margin-bottom: 1.2rem;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        padding: 1rem;
+        background: #ffffff;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Har cell ke andar ka content stack format mein */
+    .data-table td {
+        display: flex;
+        flex-direction: column; /* Label upar, text neeche */
+        padding: 0.6rem 0;
+        border-bottom: 1px dashed #E2E8F0;
+        text-align: left !important;
+    }
+
+    .data-table td:last-child {
+        border-bottom: none;
+        align-items: center; /* Status Badge ko center mein kar diya */
+        padding-top: 1.2rem;
+        padding-bottom: 0;
+    }
+
+    .data-table td::before {
+        content: attr(data-label);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: #94A3B8;
+        margin-bottom: 0.4rem;
+        display: block;
+    }
+
+    /* Reason wale column ki width fix kari mobile ke liye */
+    .data-table th:nth-child(3),
+    .data-table td:nth-child(3),
+    .leave-reason-text {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}

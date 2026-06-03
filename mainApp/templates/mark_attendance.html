@@ -1,0 +1,88 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}Mark Attendance | Attendify{% endblock %}
+{% block header_title %}Mark Student Attendance{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/manage_users.css' %}">
+<link rel="stylesheet" href="{% static 'css/attendance.css' %}">
+{% endblock %}
+
+{% block content %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="admin-card">
+        <h3 class="section-heading">1. Select Class</h3>
+        <form method="GET" action="/mark-attendance/" class="class-selector-card">
+            <div>
+                <label class="custom-label">Choose Class to mark attendance</label>
+                <select name="class" required>
+                    <option value="">-- Select Class --</option>
+                    {% for c in classes %}
+                        <option value="{{ c }}" {% if selected_class == c %}selected{% endif %}>{{ c }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn-primary btn-inline">Load Students</button>
+        </form>
+    </div>
+
+    {% if selected_class %}
+    <div class="admin-card">
+        <h3 class="section-heading">2. Mark Attendance for {{ selected_class }}</h3>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="date-picker-group">
+                <label class="date-label">Select Date:</label>
+                <input type="date" name="date" required value="{% now 'Y-m-d' %}" class="date-input">
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Roll No.</th>
+                        <th>Student Name</th>
+                        <th>Section</th>
+                        <th>Status (P/A)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td><strong>{{ student.roll_number }}</strong></td>
+                        <td>{{ student.user.first_name }} {{ student.user.last_name }}</td>
+                        <td>{{ student.section }}</td>
+                        <td>
+                            <div class="status-toggle">
+                                <input type="radio" id="present_{{ student.user.id }}" name="status_{{ student.user.id }}" value="Present" checked>
+                                <label for="present_{{ student.user.id }}"><i class="fa-solid fa-check"></i> Present</label>
+
+                                <input type="radio" id="absent_{{ student.user.id }}" name="status_{{ student.user.id }}" value="Absent">
+                                <label for="absent_{{ student.user.id }}"><i class="fa-solid fa-xmark"></i> Absent</label>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty-state-text">No students found in this class.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% if students %}
+                <button type="submit" class="btn-primary btn-block-large"><i class="fa-solid fa-save"></i> Save Attendance</button>
+            {% endif %}
+        </form>
+    </div>
+    {% endif %}
+{% endblock %}

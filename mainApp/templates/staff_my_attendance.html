@@ -1,0 +1,82 @@
+{% extends 'dashboard_base.html' %}
+{% load static %}
+
+{% block title %}My Attendance | Attendify{% endblock %}
+{% block header_title %}My Attendance Record{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/manage_users.css' %}">
+    <link rel="stylesheet" href="{% static 'css/staff_attendance.css' %}">
+{% endblock %}
+
+{% block content %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="check-in-box">
+        <div class="check-in-text">
+            <h2>Daily Check-in</h2>
+            <p><i class="fa-regular fa-calendar"></i> Today: {{ today|date:"d M Y" }}</p>
+        </div>
+        <div>
+            {% if already_marked %}
+                <button class="btn-marked" disabled><i class="fa-solid fa-check-circle"></i> Checked In Today</button>
+            {% else %}
+                <form method="POST">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-checkin"><i class="fa-solid fa-fingerprint"></i> Mark Present Now</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="stats-card-group">
+        <div class="admin-card stat-card-half">
+            <h4 class="stat-label">Overall Attendance</h4>
+            <h1 class="stat-value-large">{{ percent }}%</h1>
+        </div>
+        <div class="admin-card stat-card-half">
+            <h4 class="stat-label">Days Present</h4>
+            <h1 class="stat-value-green">{{ present_days }} <span class="stat-total-text">/ {{ total_days }}</span></h1>
+        </div>
+    </div>
+
+    <div class="admin-card">
+        <h3 class="section-heading" style="color: #0F172A; margin-bottom: 1rem;">Recent Check-ins (Last 15 Days)</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Punch-in Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td data-label="Date">
+                        <strong>{{ record.date|date:"d M Y" }}</strong>
+                    </td>
+
+                    <td data-label="Time In">
+                        {{ record.time_in|time:"h:i A" }}
+                    </td>
+                    
+                    <td data-label="Status">
+                        <span class="status-badge-present">
+                            <i class="fa-solid fa-check"></i> {{ record.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="empty-row-text">No attendance records found. Click 'Mark Present Now' to check in!</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

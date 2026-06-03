@@ -1,0 +1,74 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Attendance System{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body>
+    <div class="main-nav">
+      <h1 class="logo">Attendify</h1>
+
+      <nav class="navbar">
+        <div class="all-links">
+          <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about/">About</a></li>
+
+            {% if request.user.is_authenticated %}
+                <li class="auth-item"><a href="/dashboard/" style="color: #2563EB; font-weight: 600;">Dashboard</a></li>
+                <li class="auth-item"><a href="/logout/" style="color: #64748B;">Logout</a></li>
+            {% else %}
+                <li class="auth-item"><a href="/login/">Login</a></li>
+            {% endif %}
+          </ul>
+
+          <div class="auth-buttons">
+            {% if request.user.is_authenticated %}
+                <a href="/dashboard/" class="btn login-btn" style="background: #2563EB; border-color: #2563EB; color: white; margin-right: 10px; box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);">Dashboard</a>
+
+                <a href="/logout/" class="btn login-btn" style="background: transparent; border-color: #CBD5E1; color: #475569;">Logout</a>
+            {% else %}
+                <a href="/login/" class="btn login-btn">Login</a>
+            {% endif %}
+          </div>
+        </div>
+
+        <button class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+
+    <main class="main-content">{% block content %} {% endblock %}</main>
+
+    <footer class="footer">
+      <p>© 2026 Attendance System | All Rights Reserved</p>
+    </footer>
+
+    <script>
+      const btn = document.getElementById("hamburger");
+      const nav = document.querySelector(".nav-links");
+      btn.addEventListener("click", () => {
+        btn.classList.toggle("open");
+        nav.classList.toggle("open");
+      });
+    </script>
+  </body>
+</html>

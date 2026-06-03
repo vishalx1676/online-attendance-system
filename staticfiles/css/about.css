@@ -1,0 +1,131 @@
+/* HERO */
+.about-hero {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.about-hero h1 {
+  font-size: 2.2rem;
+  color: #0F172A;
+}
+
+.about-hero p {
+  color: #64748B;
+  margin-top: .5rem;
+}
+
+/* SECTION */
+.about-section {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text h2 {
+  margin-bottom: 1rem;
+}
+
+.about-text p {
+  color: #475569;
+  line-height: 1.6;
+}
+
+.about-image img {
+  width: 450px;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0,0,0,.1);
+}
+
+/* FEATURES */
+.about-features {
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.about-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  transition: .3s;
+}
+
+.about-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+
+.about-card h3 {
+  color: #2563EB;
+  margin-bottom: .5rem;
+}
+
+.about-card p {
+  color: #64748B;
+  font-size: .9rem;
+}
+
+/* TEAM / VISION */
+.team {
+  margin-top: 4rem;
+  text-align: center;
+  padding: 2rem;
+  background: #EFF6FF;
+  border-radius: 10px;
+}
+
+.team p {
+  max-width: 700px;
+  margin: auto;
+  color: #475569;
+}
+
+/* CTA */
+.about-cta {
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.about-cta h2 {
+  margin-bottom: 1rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+
+  .about-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-image img {
+    width: 100%;
+  }
+
+  .about-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero h1 {
+    font-size: 1.7rem;
+  }
+}

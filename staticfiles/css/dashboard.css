@@ -1,0 +1,347 @@
+/* ── static/css/dashboard.css ── */
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Standardized Card Style */
+.stat-card {
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 1.5rem;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+/* Icon Colors based on your theme */
+.icon-blue { background: #EFF6FF; color: #2563EB; }
+.icon-green { background: #F0FDF4; color: #22C55E; } /* Success Accent */
+.icon-gray { background: #F1F5F9; color: #64748B; }
+
+.stat-details h4 {
+    font-size: 0.9rem;
+    color: #64748B;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+}
+
+.stat-details h2 {
+    font-size: 1.8rem;
+    color: #0F172A;
+}
+
+/* Section Title inside the page */
+.section-title {
+    margin-bottom: 1rem;
+    color: #0F172A;
+    font-size: 1.2rem;
+}
+
+
+/* ── static/css/dashboard.css ── */
+
+/* ==========================================
+   1. WELCOME BANNER 
+   ========================================== */
+.welcome-banner {
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 2rem;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.welcome-content h2 {
+    color: #0F172A;
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.welcome-content p {
+    color: #64748B;
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+}
+
+.welcome-content strong {
+    color: #2563EB; /* Highlight Role in Blue */
+}
+
+.welcome-icon {
+    font-size: 3rem;
+    color: #EFF6FF;
+    background: #2563EB;
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+/* ==========================================
+   2. STATS GRID & CARDS (Aapka Purana Code)
+   ========================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Standardized Card Style */
+.stat-card {
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 1.5rem;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+/* Icon Colors based on your theme */
+.icon-blue { background: #EFF6FF; color: #2563EB; }
+.icon-green { background: #F0FDF4; color: #22C55E; } /* Success Accent */
+.icon-gray { background: #F1F5F9; color: #64748B; }
+
+.stat-details h4 {
+    font-size: 0.9rem;
+    color: #64748B;
+    margin-bottom: 0.3rem;
+    font-weight: 500;
+}
+
+.stat-details h2 {
+    font-size: 1.8rem;
+    color: #0F172A;
+}
+
+/* Section Title inside the page */
+.section-title {
+    margin-bottom: 1rem;
+    color: #0F172A;
+    font-size: 1.2rem;
+}
+
+/* ==========================================
+   3. ACTIVITY PANEL (Naya Add Hua Hai)
+   ========================================== */
+.activity-panel {
+    background: #FFFFFF;
+    border-radius: 10px;
+    padding: 2rem;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    min-height: 250px;
+}
+
+.panel-title {
+    margin-bottom: 0.5rem;
+    color: #0F172A;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.panel-text {
+    color: #64748B;
+    font-size: 0.95rem;
+}
+
+/* Responsive adjustments for Banner */
+@media (max-width: 768px) {
+    .welcome-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+    }
+}
+
+
+/* ==========================================
+   4. CHARTS & GRAPHS SECTION
+   ========================================== */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr; /* Left bada, Right thoda chota */
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.chart-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+/* classes Description aur Title ke liye */
+.chart-header {
+    margin-bottom: 1.5rem;
+}
+
+.chart-title {
+    color: #0F172A;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.chart-description {
+    color: #64748B;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+
+.chart-wrapper {
+    position: relative;
+    height: 280px; /* Chart ki maximum height fix kar di */
+    width: 100%;
+    margin-top: auto;
+}
+
+/* =========================================
+   STUDENT DASHBOARD RESPONSIVE FIX
+   ========================================= */
+
+/* Override inline grid */
+.charts-grid {
+    grid-template-columns: 1fr 1.5fr !important;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .charts-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Mobile spacing fix */
+@media (max-width: 600px) {
+    .chart-card,
+    .activity-panel {
+        padding: 1rem;
+    }
+
+    .chart-wrapper {
+        height: 200px !important;
+    }
+}
+
+/* =========================================
+   TABLE RESPONSIVE (NO HTML CHANGE)
+   ========================================= */
+
+/* Tablet scroll */
+@media (max-width: 992px) {
+    .activity-panel table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
+
+/* Mobile card layout */
+@media (max-width: 600px) {
+
+    .activity-panel table thead {
+        display: none;
+    }
+
+    .activity-panel table,
+    .activity-panel tbody,
+    .activity-panel tr,
+    .activity-panel td {
+        display: block;
+        width: 100%;
+    }
+
+    .activity-panel tr {
+        background: #fff;
+        border: 1px solid #E2E8F0;
+        border-radius: 10px;
+        margin-bottom: 1rem;
+        padding: 0.6rem;
+    }
+
+    .activity-panel td {
+        border: none !important;
+        padding: 0.5rem 0.6rem !important;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+    }
+
+    /* Fake labels */
+    .activity-panel td:nth-child(1)::before {
+        content: "Date";
+        font-weight: 600;
+        color: #475569;
+    }
+
+    .activity-panel td:nth-child(2)::before {
+        content: "Status";
+        font-weight: 600;
+        color: #475569;
+    }
+}
+
+/* =========================================
+   STATUS BADGE FIX (MOBILE)
+   ========================================= */
+
+@media (max-width: 600px) {
+    .activity-panel td span {
+        font-size: 0.75rem !important;
+        padding: 4px 8px !important;
+    }
+}
